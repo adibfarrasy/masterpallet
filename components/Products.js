@@ -3,78 +3,70 @@ import styled from "@emotion/styled";
 import { theme } from "../src/theme";
 import { copy, productCategories, img } from "../src/data";
 import Container from "./Container";
-import { ArrowLink } from "./Bits";
+import { Button } from "./Bits";
 
 const Section = styled.section`
-  padding: 5.5rem 0;
+  padding: 7rem 0;
   background: ${theme.colors.bg};
 `;
 
-const Layout = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
-  @media (min-width: 900px) {
-    grid-template-columns: 17rem 1fr;
-    align-items: flex-start;
-    gap: 2.5rem;
-  }
-`;
-
-const Sidebar = styled.div`
-  @media (min-width: 900px) {
-    position: sticky;
-    top: 5rem;
-  }
+const Head = styled.div`
+  margin-bottom: 3.5rem;
+  max-width: 44rem;
 `;
 
 const Heading = styled.h2`
-  font-size: clamp(1.75rem, 2.8vw, 2.375rem);
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
   font-weight: 700;
   line-height: 1.1;
   color: ${theme.colors.ink};
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 `;
 
-const Body = styled.p`
-  font-size: 0.9375rem;
-  line-height: 1.7;
+const Caption = styled.p`
   color: ${theme.colors.steel};
+  font-size: 1rem;
+  text-wrap: pretty;
   margin-bottom: 2rem;
 `;
 
-const NavButtons = styled.div`
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
+const CarouselOuter = styled.div`
+  position: relative;
 `;
 
 const NavBtn = styled.button`
-  width: 2.625rem;
-  height: 2.625rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
   background: ${theme.colors.yellow};
   color: #fff;
+  border: none;
   display: grid;
   place-items: center;
-  border: none;
   cursor: pointer;
-  flex-shrink: 0;
   transition: background 0.15s ease;
   &:hover {
     background: ${theme.colors.yellowDark};
   }
-  &:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
+`;
+
+const TrackClip = styled.div`
+  overflow: hidden;
+  padding: ${theme.pad};
+  max-width: ${theme.maxWidth};
+  margin: 0 auto;
+  box-sizing: content-box;
 `;
 
 const Track = styled.div`
   display: flex;
+  width: 100%;
   gap: 1.25rem;
   overflow-x: auto;
   scroll-behavior: smooth;
-  padding-bottom: 0.25rem;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -83,34 +75,18 @@ const Track = styled.div`
 `;
 
 const Card = styled.a`
-  flex: 0 0 280px;
+  flex: 0 0 calc(50% - 0.625rem);
   display: flex;
   flex-direction: column;
-  background: ${theme.colors.offWhite};
-  border: 1px solid rgba(0, 0, 0, 0.08);
   overflow: hidden;
-  transition: border-color 0.15s ease;
-  &:hover {
-    border-color: ${theme.colors.yellow};
+  @media (min-width: 700px) {
+    flex: 0 0 calc(33.333% - 0.834rem);
   }
 `;
 
-const CardArrow = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8125rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.04em;
-  color: ${theme.colors.yellow};
-  svg { flex-shrink: 0; }
-`;
-
 const Thumb = styled.div`
-  height: 224px;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: #e8e8e6;
   img {
     width: 100%;
     height: 100%;
@@ -118,92 +94,112 @@ const Thumb = styled.div`
     transition: transform 0.4s ease;
   }
   ${Card}:hover & img {
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
 `;
 
-const CardBody = styled.div`
-  padding: 1rem 1.125rem 1.25rem;
+const Body = styled.div`
+  padding: 0.875rem 0 0;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 0.5rem;
 `;
 
 const CardName = styled.h3`
-  font-size: 1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.04em;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
   color: ${theme.colors.ink};
-  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
 `;
 
 const CardDesc = styled.p`
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   color: ${theme.colors.steel};
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+`;
+
+const CardArrow = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  color: ${theme.colors.yellow};
+  border-bottom: 1.5px solid ${theme.colors.yellow};
+  padding-bottom: 0.125rem;
+  align-self: flex-start;
+  svg { flex-shrink: 0; }
+`;
+
+const More = styled.div`
+  text-align: center;
+  margin-top: 4rem;
 `;
 
 export default function Products() {
   const trackRef = useRef(null);
   const scroll = (dir) => {
     if (!trackRef.current) return;
-    trackRef.current.scrollBy({ left: dir * 260, behavior: "smooth" });
+    trackRef.current.scrollBy({
+      left: dir * trackRef.current.offsetWidth,
+      behavior: "smooth",
+    });
   };
 
   return (
     <Section>
       <Container>
-        <Layout>
-          <Sidebar>
-            <Heading>{copy.productsHeading}</Heading>
-            <Body>{copy.productsCaption}</Body>
-            <ArrowLink href="/produk">
-              {copy.seeAllProducts}
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </ArrowLink>
-            <NavButtons>
-              <NavBtn onClick={() => scroll(-1)} aria-label="Sebelumnya">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </NavBtn>
-              <NavBtn onClick={() => scroll(1)} aria-label="Berikutnya">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </NavBtn>
-            </NavButtons>
-          </Sidebar>
-
+        <Head>
+          <Heading>{copy.productsHeading}</Heading>
+          <Caption>{copy.productsCaption}</Caption>
+          <Button href="/produk">{copy.seeAllProducts}</Button>
+        </Head>
+      </Container>
+      <CarouselOuter>
+        <NavBtn style={{ left: 0 }} onClick={() => scroll(-1)} aria-label="Sebelumnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </NavBtn>
+        <TrackClip>
           <Track ref={trackRef}>
             {productCategories.map((c) => (
               <Card key={c.slug} href={`/kategori/${c.slug}`}>
                 <Thumb>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img(c.img, { w: 440, h: 352 })} alt={c.name} loading="lazy" />
+                  <img src={img(c.img, { w: 480, h: 640 })} alt={c.name} loading="lazy" />
                 </Thumb>
-                <CardBody>
+                <Body>
                   <CardName>{c.name}</CardName>
                   <CardDesc>{c.desc}</CardDesc>
                   <CardArrow>
                     Lihat Semua
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />
                     </svg>
                   </CardArrow>
-                </CardBody>
+                </Body>
               </Card>
             ))}
           </Track>
-        </Layout>
-      </Container>
+        </TrackClip>
+        <NavBtn style={{ right: 0 }} onClick={() => scroll(1)} aria-label="Berikutnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </NavBtn>
+      </CarouselOuter>
     </Section>
   );
 }

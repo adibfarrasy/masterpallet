@@ -9,10 +9,10 @@ export const Button = styled.a`
   color: #fff;
   font-family: ${theme.font};
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: -0.04em;
-  padding: 1.125rem 2.5rem;
+  padding: 0.75rem 1.75rem;
   border: 2px solid ${theme.colors.yellow};
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
@@ -20,6 +20,10 @@ export const Button = styled.a`
   &:hover {
     background: ${theme.colors.yellowDark};
     border-color: ${theme.colors.yellowDark};
+  }
+  @media (min-width: 700px) {
+    font-size: 1rem;
+    padding: 1.125rem 2.5rem;
   }
 `;
 
@@ -31,10 +35,10 @@ export const GhostButton = styled.a`
   color: #fff;
   font-family: ${theme.font};
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: -0.04em;
-  padding: 1.125rem 2.5rem;
+  padding: 0.75rem 1.75rem;
   border: 2px solid #fff;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
@@ -42,6 +46,10 @@ export const GhostButton = styled.a`
   &:hover {
     background: #fff;
     color: #111;
+  }
+  @media (min-width: 700px) {
+    font-size: 1rem;
+    padding: 1.125rem 2.5rem;
   }
 `;
 

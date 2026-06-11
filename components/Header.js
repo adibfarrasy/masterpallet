@@ -63,33 +63,41 @@ const NavLink = styled.a`
 
 /* ── Megamenu ── */
 const MegaBackdrop = styled.div`
-  position: fixed;
-  inset: 0;
-  top: 3.75rem;
-  background: rgba(255,255,255,0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  z-index: 19;
-  opacity: ${(p) => (p.open ? 1 : 0)};
-  visibility: ${(p) => (p.open ? "visible" : "hidden")};
-  pointer-events: ${(p) => (p.open ? "auto" : "none")};
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  display: none;
+  @media (min-width: 768px) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    top: 3.75rem;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 19;
+    opacity: ${(p) => (p.open ? 1 : 0)};
+    visibility: ${(p) => (p.open ? "visible" : "hidden")};
+    pointer-events: ${(p) => (p.open ? "auto" : "none")};
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
 `;
 
 const MegaWrap = styled.div`
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%) translateY(${(p) => (p.open ? "0" : "6px")});
-  width: 50rem;
-  background: #f8f7f7;
-  border: 1px solid rgba(0,0,0,0.08);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
-  padding: 1.5rem;
-  opacity: ${(p) => (p.open ? 1 : 0)};
-  visibility: ${(p) => (p.open ? "visible" : "hidden")};
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-  z-index: 21;
+  display: none;
+  @media (min-width: 768px) {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(${(p) => (p.open ? "0" : "6px")});
+    width: 50rem;
+    background: #f8f7f7;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    padding: 1.5rem;
+    opacity: ${(p) => (p.open ? 1 : 0)};
+    visibility: ${(p) => (p.open ? "visible" : "hidden")};
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 21;
+  }
 `;
 
 const MegaGrid = styled.div`

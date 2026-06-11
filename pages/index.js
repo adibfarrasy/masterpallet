@@ -2,7 +2,7 @@ import Head from "next/head";
 import Header from "../components/Header";
 import HeroBanner from "../components/HeroBanner";
 import TrustBadge from "../components/TrustBadge";
-import FeaturedBanner from "../components/FeaturedBanner";
+import Products from "../components/Products";
 import Articles from "../components/Articles";
 import ContactForm from "../components/ContactForm";
 import Footer from "../components/Footer";
@@ -33,7 +33,7 @@ export default function Home() {
       <main>
         <HeroBanner />
         <TrustBadge />
-        <FeaturedBanner />
+        <Products />
         <Articles />
         <ContactForm />
       </main>
