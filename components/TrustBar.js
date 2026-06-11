@@ -1,117 +1,134 @@
 import styled from "@emotion/styled";
 import { theme } from "../src/theme";
-import Container from "./Container";
+import { Button } from "./Bits";
 
 const Section = styled.section`
-  padding: 4rem 0;
-  background: ${theme.colors.concrete};
-  border-top: 1px solid ${theme.colors.hairline};
-  overflow: hidden;
-`;
-const Label = styled.h2`
-  font-family: ${theme.fontDisplay};
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  line-height: 1.1;
-  color: ${theme.colors.ink};
-  text-align: center;
-  margin-bottom: 2.5rem;
-`;
-const Track = styled.div`
-  position: relative;
+  background: ${theme.colors.bg};
   display: flex;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
-`;
-const Marquee = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 4rem;
-  animation: scroll 24s linear infinite;
-  flex-shrink: 0;
-  min-width: max-content;
-  @keyframes scroll {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-`;
-const LogoWrap = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.35;
-  transition: opacity 0.2s ease;
-  &:hover { opacity: 0.7; }
-  svg {
-    height: 3rem;
-    width: auto;
-    fill: ${theme.colors.ink};
+  min-height: 500px;
+  @media (max-width: 767px) {
+    flex-direction: column;
   }
 `;
 
-const LOGOS = [
-  { key: "jne", label: "JNE", shape: "rect" },
-  { key: "tiki", label: "TIKI", shape: "pill" },
-  { key: "indofood", label: "IF", shape: "hex" },
-  { key: "astra", label: "ASTRA", shape: "rect" },
-  { key: "unilever", label: "UL", shape: "circle" },
-  { key: "pos", label: "POS", shape: "diamond" },
-  { key: "sicepat", label: "SCP", shape: "rect" },
-  { key: "lazada", label: "LZD", shape: "pill" },
+const Left = styled.div`
+  flex: 0 0 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 5vw;
+  @media (min-width: 1440px) {
+    padding-left: calc((100vw - 80rem) / 2 + 2.5rem);
+    padding-right: 4rem;
+  }
+  @media (max-width: 767px) {
+    padding: 3rem 5vw;
+  }
+`;
+
+const Eyebrow = styled.p`
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  color: ${theme.colors.charcoal};
+  margin-bottom: 0.875rem;
+`;
+
+const Heading = styled.h2`
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: ${theme.colors.ink};
+  margin-bottom: 1.5rem;
+`;
+
+const Checklist = styled.ul`
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem 1.5rem;
+  margin-bottom: 2.25rem;
+`;
+
+const Item = styled.li`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  color: ${theme.colors.ink};
+  svg {
+    flex-shrink: 0;
+    color: ${theme.colors.yellow};
+  }
+`;
+
+const Right = styled.div`
+  flex: 0 0 50%;
+  position: relative;
+  overflow: hidden;
+  background: ${theme.colors.offWhite};
+  min-height: 280px;
+  @media (max-width: 767px) {
+    flex: none;
+    height: 65vw;
+    max-height: 360px;
+  }
+`;
+
+const DiamondWrap = styled.div`
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+  @media (max-width: 767px) {
+    clip-path: none;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+`;
+
+const CHECK_ITEMS = [
+  "Pengiriman Tepat Waktu",
+  "15+ Tahun Pengalaman",
+  "Solusi Kustom",
+  "Layanan Purna Jual",
 ];
 
-function LogoMark({ label, shape }) {
-  if (shape === "circle") return (
-    <svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="40" cy="30" r="26"/>
-      <text x="40" y="38" textAnchor="middle" fontSize="18" fontWeight="900" fill="#fff" fontFamily="Arial,sans-serif">{label}</text>
-    </svg>
-  );
-  if (shape === "pill") return (
-    <svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="8" width="92" height="44" rx="22"/>
-      <text x="50" y="36" textAnchor="middle" fontSize="18" fontWeight="900" fill="#fff" fontFamily="Arial,sans-serif">{label}</text>
-    </svg>
-  );
-  if (shape === "hex") return (
-    <svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="40,4 72,22 72,58 40,56 8,38 8,22"/>
-      <text x="40" y="36" textAnchor="middle" fontSize="16" fontWeight="900" fill="#fff" fontFamily="Arial,sans-serif">{label}</text>
-    </svg>
-  );
-  if (shape === "diamond") return (
-    <svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="40,4 76,30 40,56 4,30"/>
-      <text x="40" y="35" textAnchor="middle" fontSize="14" fontWeight="900" fill="#fff" fontFamily="Arial,sans-serif">{label}</text>
-    </svg>
-  );
-  return (
-    <svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="8" width="92" height="44" rx="6"/>
-      <text x="50" y="36" textAnchor="middle" fontSize="18" fontWeight="900" fill="#fff" fontFamily="Arial,sans-serif">{label}</text>
-    </svg>
-  );
-}
-
 export default function TrustBar() {
-  const items = [...LOGOS, ...LOGOS]; // duplicate for seamless loop
   return (
     <Section>
-      <Container>
-        <Label>Dipercaya oleh partner industri</Label>
-      </Container>
-      <Track>
-        <Marquee>
-          {items.map((l, i) => (
-            <LogoWrap key={`${l.key}-${i}`}>
-              <LogoMark label={l.label} shape={l.shape} />
-            </LogoWrap>
+      <Left>
+        <Eyebrow>Tersedia untuk Semua Industri</Eyebrow>
+        <Heading>
+          Pilihan Tepat untuk Operasi Pengemasan yang Efisien
+        </Heading>
+        <Checklist>
+          {CHECK_ITEMS.map((item) => (
+            <Item key={item}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              {item}
+            </Item>
           ))}
-        </Marquee>
-      </Track>
+        </Checklist>
+        <div>
+          <Button href="/produk">Produk Kami</Button>
+        </div>
+      </Left>
+      <Right>
+        <DiamondWrap>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/products/keranjang.png" alt="Produk Master Pallet" loading="lazy" />
+        </DiamondWrap>
+      </Right>
     </Section>
   );
 }

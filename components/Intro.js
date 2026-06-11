@@ -14,7 +14,7 @@ const Title = styled.h2`
   font-size: 0.8125rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: -0.04em;
   color: ${theme.colors.signalRed};
   margin-bottom: 1rem;
 `;
