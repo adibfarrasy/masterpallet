@@ -16,7 +16,7 @@ const Head = styled.div`
 `;
 
 const Heading = styled.h2`
-  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-size: clamp(1.75rem, 8vw, 3.75rem);
   font-weight: 700;
   line-height: 1.1;
   color: ${theme.colors.ink};
@@ -99,20 +99,23 @@ const Thumb = styled.div`
 `;
 
 const Body = styled.div`
-  padding: 0.875rem 0 0;
+  padding: 1.25rem 0 0;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1.25rem;
 `;
 
 const CardName = styled.h3`
   font-size: 1.0625rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.3;
   color: ${theme.colors.ink};
   text-transform: uppercase;
   letter-spacing: -0.03em;
+  @media (min-width: 700px) {
+    font-size: 1.375rem;
+  }
 `;
 
 const CardDesc = styled.p`
@@ -124,13 +127,16 @@ const CardDesc = styled.p`
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  @media (min-width: 700px) {
+    font-size: 1.0625rem;
+  }
 `;
 
 const CardArrow = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.6875rem;
+  font-size: 0.875rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.04em;
@@ -184,7 +190,7 @@ export default function Products() {
                   <CardDesc>{c.desc}</CardDesc>
                   <CardArrow>
                     Lihat Semua
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />
                     </svg>

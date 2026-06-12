@@ -27,7 +27,7 @@ const Head = styled.div`
 `;
 
 const Heading = styled.h2`
-  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-size: clamp(1.75rem, 8vw, 3.75rem);
   font-weight: 700;
   line-height: 1.1;
   color: ${theme.colors.ink};
@@ -101,7 +101,7 @@ const Title = styled.h3`
 `;
 
 const More = styled.div`
-  text-align: center;
+  text-align: left;
   margin-top: 4rem;
 `;
 
@@ -131,7 +131,7 @@ export default function Articles() {
                 <Title>{a.title}</Title>
                 <CardArrow>
                   Baca Selengkapnya
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>

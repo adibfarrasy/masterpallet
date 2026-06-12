@@ -149,6 +149,42 @@ export const articles = [
     date: "2026-05-29",
     img: "/40631/1761531095-1.png",
   },
+  {
+    title: "Perbedaan Pallet Kayu dan Pallet Plastik: Mana yang Lebih Baik?",
+    slug: "perbedaan-pallet-kayu-dan-pallet-plastik",
+    date: "2026-05-20",
+    img: "/40631/1776067032-1649399531-bekas.avif",
+  },
+  {
+    title: "5 Keunggulan Menggunakan Spill Pallet di Industri Kimia.",
+    slug: "keunggulan-spill-pallet-industri-kimia",
+    date: "2026-05-14",
+    img: "/40631/1771562159-screenshot_71.png",
+  },
+  {
+    title: "Tips Merawat Pallet Plastik Agar Lebih Tahan Lama.",
+    slug: "tips-merawat-pallet-plastik",
+    date: "2026-05-07",
+    img: "/40631/1761531095-1.png",
+  },
+  {
+    title: "Solusi Sewa Pallet untuk Kebutuhan Distribusi Musiman.",
+    slug: "solusi-sewa-pallet-distribusi-musiman",
+    date: "2026-04-28",
+    img: "/40631/1776067032-1649399531-bekas.avif",
+  },
+  {
+    title: "Mengenal Standar Euro Pallet dan Penggunaannya di Indonesia.",
+    slug: "standar-euro-pallet-indonesia",
+    date: "2026-04-19",
+    img: "/40631/1761531095-1.png",
+  },
+  {
+    title: "Keranjang Plastik Collapsible: Solusi Hemat Ruang untuk Logistik.",
+    slug: "keranjang-plastik-collapsible-hemat-ruang",
+    date: "2026-04-10",
+    img: "/40631/1771562159-screenshot_71.png",
+  },
 ];
 
 export const copy = {

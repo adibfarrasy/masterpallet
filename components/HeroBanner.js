@@ -36,7 +36,7 @@ const Content = styled.div`
 `;
 
 const Headline = styled.h1`
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 8vw, 3.5rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -45,8 +45,8 @@ const Headline = styled.h1`
 `;
 
 const Body = styled.p`
-  font-size: 1.125rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.6;
   color: rgba(255, 255, 255, 0.72);
   max-width: 28rem;
   margin-bottom: 2.75rem;

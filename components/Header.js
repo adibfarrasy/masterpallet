@@ -51,8 +51,10 @@ const NavLink = styled.a`
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
   color: ${(p) => (p.inv ? "rgba(0,0,0,0.7)" : "rgba(255,255,255,0.8)")};
   padding: 0.5rem 0.875rem;
   transition: color 0.12s ease;
@@ -127,7 +129,7 @@ const MegaColThumb = styled.div`
 `;
 
 const MegaColLabel = styled.p`
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -136,7 +138,7 @@ const MegaColLabel = styled.p`
 `;
 
 const MegaColSubItem = styled.a`
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 500;
   color: ${theme.colors.ink};
   text-transform: capitalize;
@@ -153,7 +155,7 @@ const MegaFooter = styled.div`
   justify-content: flex-end;
   gap: 0.25rem;
   a {
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 500;
     color: ${theme.colors.ink};
     text-transform: capitalize;

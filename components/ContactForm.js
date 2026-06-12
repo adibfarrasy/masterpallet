@@ -36,7 +36,7 @@ const Eyebrow = styled.p`
 `;
 
 const Heading = styled.h2`
-  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-size: clamp(0.875rem, 4vw, 1.875rem);
   font-weight: 700;
   line-height: 1.15;
   color: ${theme.colors.ink};
