@@ -1,11 +1,10 @@
 import Head from "next/head";
 import Header from "../components/Header";
 import HeroBanner from "../components/HeroBanner";
-import Intro from "../components/Intro";
-import Features from "../components/Features";
-import TrustBar from "../components/TrustBar";
+import TrustBadge from "../components/TrustBadge";
 import Products from "../components/Products";
 import Articles from "../components/Articles";
+import ContactForm from "../components/ContactForm";
 import Footer from "../components/Footer";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
 import { company } from "../src/data";
@@ -33,11 +32,10 @@ export default function Home() {
       <Header />
       <main>
         <HeroBanner />
-        <Intro />
-        <Features />
-        <TrustBar />
+        <TrustBadge />
         <Products />
         <Articles />
+        <ContactForm />
       </main>
       <Footer />
       <FloatingWhatsApp />

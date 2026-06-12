@@ -1,143 +1,97 @@
 import styled from "@emotion/styled";
 import { theme } from "../src/theme";
-import { features } from "../src/data";
-import Container from "./Container";
-
-const ICONS = {
-  globe: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18" />
-    </>
-  ),
-  target: (
-    <>
-      <circle cx="12" cy="12" r="8" />
-      <circle cx="12" cy="12" r="3" />
-      <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-    </>
-  ),
-  check: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="m8.5 12 2.5 2.5 4.5-5" />
-    </>
-  ),
-  box: (
-    <>
-      <path d="M21 8 12 3 3 8v8l9 5 9-5V8z" />
-      <path d="M3 8l9 5 9-5M12 13v8" />
-    </>
-  ),
-  award: (
-    <>
-      <circle cx="12" cy="9" r="5" />
-      <path d="M9 13.5 7.5 22 12 19l4.5 3-1.5-8.5" />
-    </>
-  ),
-};
+import { copy } from "../src/data";
+import { Button } from "./Bits";
 
 const Section = styled.section`
+  display: flex;
+  min-height: 520px;
+  @media (max-width: 767px) {
+    flex-direction: column;
+  }
+`;
+
+const PhotoSide = styled.div`
+  flex: 0 0 50%;
   position: relative;
-  background: url('/features-bg.png') center/cover no-repeat;
-  color: #fff;
-  padding: 3.5rem 0;
-  isolation: isolate;
-  &::before {
-    content: "";
+  overflow: hidden;
+  background: ${theme.colors.charcoal};
+  min-height: 300px;
+  img {
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background: rgba(17, 17, 17, 0.78);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  @media (max-width: 767px) {
+    flex: none;
+    height: 65vw;
+    max-height: 380px;
   }
 `;
-const Heading = styled.h2`
-  font-family: ${theme.fontDisplay};
-  font-weight: 600;
-  text-transform: uppercase;
-  line-height: 1.1;
-  letter-spacing: 0.07em;
-  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
-  color: #fff;
-  margin-bottom: 0.5rem;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-`;
-const Sub = styled.p`
-  font-size: 0.9375rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 2rem;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
-`;
-const List = styled.ul`
-  list-style: none;
+
+const TextSide = styled.div`
+  flex: 0 0 50%;
+  background: ${theme.colors.charcoal};
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-`;
-const Item = styled.li`
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1rem;
-  align-items: start;
-`;
-const Ring = styled.span`
-  flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  display: grid;
-  place-items: center;
-  border: 1.5px solid ${theme.colors.signalRed};
-  border-radius: 50%;
-  color: ${theme.colors.signalRed};
-  svg {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.75;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  justify-content: center;
+  padding: 6.5rem 5vw;
+  @media (min-width: 1440px) {
+    padding-left: 5rem;
+    padding-right: calc((100vw - 80rem) / 2 + 2.5rem);
+  }
+  @media (max-width: 767px) {
+    padding: 3rem 5vw 3.5rem;
   }
 `;
-const ITitle = styled.h3`
-  font-family: ${theme.fontDisplay};
-  font-size: 0.9375rem;
-  font-weight: 600;
+
+const Eyebrow = styled.p`
+  font-size: 0.875rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: #fff;
-  margin-bottom: 0.2rem;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.04em;
+  color: ${theme.colors.yellow};
+  margin-bottom: 1.25rem;
 `;
-const IDesc = styled.p`
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.6);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+
+const Heading = styled.h2`
+  font-size: clamp(1.75rem, 8vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 1.75rem;
+`;
+
+const Body = styled.p`
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 30rem;
+  margin-bottom: 3rem;
 `;
 
 export default function Features() {
   return (
     <Section>
-      <Container>
-        <Heading>{features.heading}</Heading>
-        <Sub>{features.subheading}</Sub>
-        <List>
-          {features.items.map((it) => (
-            <Item key={it.title}>
-              <Ring>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  {ICONS[it.icon]}
-                </svg>
-              </Ring>
-              <div>
-                <ITitle>{it.title}</ITitle>
-                <IDesc>{it.desc}</IDesc>
-              </div>
-            </Item>
-          ))}
-        </List>
-      </Container>
+      <PhotoSide>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/features-bg.png" alt="Master Pallet — Operasi Industri" />
+      </PhotoSide>
+      <TextSide>
+        <Eyebrow>Apa yang Membedakan Kami</Eyebrow>
+        <Heading>
+          Kualitas Terpercaya untuk Industri Anda
+        </Heading>
+        <Body>
+          {copy.aboutBody}
+        </Body>
+        <div>
+          <Button href="/kontak">Tentang Kami</Button>
+        </div>
+      </TextSide>
     </Section>
   );
 }

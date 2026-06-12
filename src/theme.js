@@ -1,45 +1,37 @@
-// Design tokens — see DESIGN.md ("Industrial Signal" red/black/white system).
-// Red is the only chroma; black & white are the neutrals.
 const palette = {
-  signalRed: "#bd202e",
-  ember: "#e2231a",
-  oxide: "#8c1620",
+  yellow: "#bd202e",
+  yellowDark: "#9e1a26",
+  charcoal: "#2b2b2b",
+  nearBlack: "#1a1a1a",
+  darkCard: "#252525",
   ink: "#111111",
-  carbon: "#1c1c1c",
   paper: "#ffffff",
-  concrete: "#f4f4f4",
-  steel: "#5a5a5a",
-  slate: "#9a9a9a",
-  hairline: "rgba(17,17,17,0.10)",
+  offWhite: "#f5f5f3",
+  steel: "#666666",
+  muted: "#999999",
+  hairline: "rgba(0,0,0,0.10)",
 };
 
 export const theme = {
   colors: {
     ...palette,
-    // semantic aliases used across components
-    primary: palette.signalRed,
-    primaryLight: palette.ember,
-    primaryDark: palette.oxide,
-    dark: palette.ink,
+    primary: palette.yellow,
+    primaryDark: palette.yellowDark,
+    dark: palette.charcoal,
     light: palette.paper,
     text: palette.ink,
     muted: palette.steel,
-    footer: palette.ink,
     bg: palette.paper,
-    bgAlt: palette.concrete,
+    bgAlt: palette.offWhite,
+    footer: palette.nearBlack,
     border: palette.hairline,
-    cardShadow: "rgba(17,17,17,0.08)",
+    cardShadow: "rgba(0,0,0,0.15)",
   },
-  // Archivo — industrial grotesque (loaded via Google Fonts in _document)
-  font: "'Archivo', 'Archivo Expanded', 'Helvetica Neue', Arial, sans-serif",
-  // Oswald — condensed, rugged-formal industrial display (nav, optional headings)
-  fontDisplay: "'Oswald', 'Archivo', 'Helvetica Neue', Arial, sans-serif",
-  maxWidth: "75rem", // 1200px content container
+  font: "'NeueFrutiger', 'Helvetica Neue', Arial, sans-serif",
+  fontDisplay: "'NeueFrutiger', 'Helvetica Neue', Arial, sans-serif",
+  maxWidth: "80rem",
   pad: "0 5vw",
-  radius: "8px", // cards
-  radiusButton: "4px",
-  // signature recipes from DESIGN.md
-  duotone: "linear-gradient(180deg, #bd202e 0%, #8c1620 100%)",
-  hazard: "repeating-linear-gradient(45deg, #bd202e 0 12px, #111111 12px 24px)",
-  eyebrowTracking: "0.12em",
+  radius: "0px",
+  radiusButton: "0px",
+  eyebrowTracking: "-0.04em",
 };

@@ -1,90 +1,91 @@
 import styled from "@emotion/styled";
 import { theme } from "../src/theme";
 
-/* 45° red/black caution-tape divider — the system's one industrial signature */
-export const HazardStripe = styled.div`
-  height: ${(p) => p.height || "8px"};
-  width: 100%;
-  background: ${theme.hazard};
-`;
-
-/* UPPERCASE label preceded by a short red rule */
-export const Eyebrow = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: ${theme.eyebrowTracking};
-  color: ${(p) => (p.onDark ? "#fff" : theme.colors.signalRed)};
-  &::before {
-    content: "";
-    width: 1.5rem;
-    height: 2px;
-    background: ${(p) => (p.onDark ? "#fff" : theme.colors.signalRed)};
-  }
-`;
-
-/* Heavy uppercase display heading */
-export const Display = styled.h2`
-  font-family: ${theme.fontDisplay};
-  font-weight: 600;
-  text-transform: uppercase;
-  line-height: 1.1;
-  letter-spacing: 0.07em;
-  /* restrained section heading: ~28px mobile → ~40px desktop */
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  color: ${(p) => (p.onDark ? "#fff" : theme.colors.ink)};
-`;
-
-/* Red filled CTA — squared, uppercase */
 export const Button = styled.a`
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: ${theme.colors.signalRed};
+  justify-content: center;
+  background: ${theme.colors.yellow};
   color: #fff;
-  font-family: ${theme.fontDisplay};
-  font-weight: 600;
-  font-size: 0.9375rem; /* 15px */
+  font-family: ${theme.font};
+  font-weight: 800;
+  font-size: 0.8125rem;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  padding: 0.875rem 1.75rem;
-  border-radius: ${theme.radiusButton};
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-  transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  letter-spacing: -0.04em;
+  padding: 0.75rem 1.75rem;
+  border: 2px solid ${theme.colors.yellow};
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
   &:hover {
-    background: ${theme.colors.ember};
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    background: ${theme.colors.yellowDark};
+    border-color: ${theme.colors.yellowDark};
+  }
+  @media (min-width: 700px) {
+    font-size: 1rem;
+    padding: 1.125rem 2.5rem;
   }
 `;
 
-/* Transparent CTA with white outline — for red/photographic backgrounds */
-export const GhostButton = styled(Button)`
+export const GhostButton = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
+  color: #fff;
+  font-family: ${theme.font};
+  font-weight: 800;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  padding: 0.75rem 1.75rem;
   border: 2px solid #fff;
-  padding: 0.75rem 1.625rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
   &:hover {
     background: #fff;
-    color: ${theme.colors.ink};
-    transform: translateY(-2px);
+    color: #111;
+  }
+  @media (min-width: 700px) {
+    font-size: 1rem;
+    padding: 1.125rem 2.5rem;
   }
 `;
 
-/* Inline text link with arrow, reds on hover */
+export const Eyebrow = styled.span`
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: ${theme.eyebrowTracking};
+  color: ${(p) => (p.onDark ? theme.colors.yellow : theme.colors.charcoal)};
+  margin-bottom: 0.75rem;
+`;
+
+export const Display = styled.h2`
+  font-weight: 700;
+  line-height: 1.1;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: ${(p) => (p.onDark ? "#fff" : theme.colors.ink)};
+`;
+
 export const ArrowLink = styled.a`
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
-  font-size: 0.8125rem;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: ${theme.colors.signalRed};
-  transition: gap 0.18s ease;
-  &:hover {
-    gap: 0.85rem;
-  }
+  letter-spacing: -0.04em;
+  color: ${theme.colors.yellow};
+  transition: gap 0.15s ease;
+  svg { flex-shrink: 0; }
+  &:hover { gap: 0.7rem; }
+`;
+
+export const HazardStripe = styled.div`
+  height: ${(p) => p.height || "6px"};
+  width: 100%;
+  background: ${theme.colors.yellow};
 `;

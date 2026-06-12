@@ -1,0 +1,11 @@
+<svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#clip0_164_274)">
+    <path d="M1 0L0 1V0H1Z" fill="#888888" fill-opacity="0.18"/>
+    <rect x="-0.5" y="71.7476" width="102.051" height="1" transform="rotate(-45 -0.5 71.7476)" fill="#888888" fill-opacity="0.18"/>
+  </g>
+  <defs>
+    <clipPath id="clip0_164_274">
+      <rect width="72" height="72" fill="white"/>
+    </clipPath>
+  </defs>
+</svg>

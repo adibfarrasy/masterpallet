@@ -1,155 +1,167 @@
-import { useEffect } from "react";
 import styled from "@emotion/styled";
 import { theme } from "../src/theme";
 import { copy } from "../src/data";
-import Container from "./Container";
-import { Button } from "./Bits";
+import { Button, GhostButton } from "./Bits";
 
-// Full-bleed hero — imagery + overlaid headline, CTA, scroll cue.
+const YOUTUBE_ID = "5VcE7j7j8Gk";
+
 const Stage = styled.section`
-  position: relative;
-  /* fill the viewport below the (live-measured) header so the hero's bottom edge
-     and scroll cue always sit at the fold, on any screen height */
-  min-height: calc(100svh - var(--header-h, 72px));
   display: flex;
+  min-height: calc(100vh - 3.75rem);
+  @media (max-width: 767px) {
+    flex-direction: column;
+  }
+`;
+
+const Left = styled.div`
+  flex: 0 0 50%;
+  background-color: ${theme.colors.charcoal};
+  background-image: url('/line-01.svg');
+  background-size: 36px 36px;
+  background-repeat: repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  color: #fff;
-  overflow: hidden;
-  isolation: isolate;
+  padding: 6.5rem 5vw 4.5rem;
+  @media (max-width: 767px) {
+    flex: none;
+    padding: 3.5rem 5vw 2.5rem;
+    min-height: 70vw;
+  }
 `;
-const Bg = styled.div`
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background-image: url(${(p) => p.src});
-  background-size: cover;
-  background-position: center;
-`;
-// red→oxide duotone + ink scrim for legibility
-const Scrim = styled.div`
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(189, 32, 46, 0.6) 0%, rgba(140, 22, 32, 0.65) 100%),
-    linear-gradient(90deg, rgba(17, 17, 17, 0.55) 0%, rgba(17, 17, 17, 0.15) 55%, rgba(17, 17, 17, 0.05) 100%);
-`;
-const Inner = styled(Container)`
-  width: 100%;
-  padding-top: 3rem;
-  padding-bottom: 5rem;
-`;
+
 const Content = styled.div`
-  max-width: 40rem;
+  max-width: 36rem;
 `;
+
 const Headline = styled.h1`
-  font-family: ${theme.fontDisplay};
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  /* hero headline: ~32px mobile → ~56px desktop */
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  margin: 0 0 1.5rem;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-`;
-const Body = styled.p`
-  font-size: 1.0625rem; /* ~17px */
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.88);
-  max-width: 34rem;
+  font-size: clamp(1.75rem, 8vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #fff;
   margin-bottom: 2rem;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
 `;
+
+const Body = styled.p`
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 28rem;
+  margin-bottom: 2.75rem;
+`;
+
 const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2.25rem;
+  gap: 0.75rem;
 `;
-const ScrollCue = styled.a`
-  position: absolute;
-  left: 50%;
-  bottom: 1.75rem;
-  transform: translateX(-50%);
-  z-index: 2;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.85);
-  svg {
-    animation: bob 1.6s ease-in-out infinite;
-  }
-  @keyframes bob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(5px);
-    }
-  }
-  @media (max-width: 640px) {
-    display: none;
-  }
-`;
-export default function HeroBanner() {
-  // Measure the header height live → hero fills exactly the space under it on any device.
-  useEffect(() => {
-    const setH = () => {
-      const header = document.querySelector("header");
-      document.documentElement.style.setProperty(
-        "--header-h",
-        `${header ? header.offsetHeight : 72}px`
-      );
-    };
-    setH();
-    window.addEventListener("resize", setH);
-    return () => window.removeEventListener("resize", setH);
-  }, []);
 
-  const handleScroll = (e) => {
-    e.preventDefault();
-    const el = document.getElementById("mengapa-kami");
-    if (!el) return;
-    const target = el.getBoundingClientRect().top + window.scrollY;
-    const start = window.scrollY;
-    const dist = target - start;
-    const duration = 700;
-    let startTime = null;
-    const ease = (t) => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-    const step = (ts) => {
-      if (!startTime) startTime = ts;
-      const t = Math.min((ts - startTime) / duration, 1);
-      window.scrollTo(0, start + dist * ease(t));
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+const Rating = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 4rem;
+  @media (max-width: 767px) {
+    margin-top: 2.5rem;
+  }
+`;
+
+const GoogleBubble = styled.div`
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+`;
+
+const RatingText = styled.p`
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: rgba(255, 255, 255, 0.6);
+  strong {
+    color: ${theme.colors.yellow};
+  }
+`;
+
+const Right = styled.div`
+  flex: 0 0 50%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  @media (max-width: 767px) {
+    flex: none;
+    width: 100%;
+    justify-content: flex-start;
+  }
+`;
+
+const VideoWrap = styled.div`
+  position: relative;
+  width: 100%;
+`;
+
+const VideoFrame = styled.iframe`
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  pointer-events: none;
+`;
+
+/* Transparent overlay prevents YouTube hover UI from appearing */
+const VideoOverlay = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+`;
+
+export default function HeroBanner() {
+  const src = [
+    `https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`,
+    "?autoplay=1",
+    "&mute=1",
+    "&loop=1",
+    `&playlist=${YOUTUBE_ID}`,
+    "&controls=0",
+    "&showinfo=0",
+    "&rel=0",
+    "&modestbranding=1",
+    "&playsinline=1",
+    "&disablekb=1",
+    "&iv_load_policy=3",
+  ].join("");
 
   return (
     <Stage>
-      <Bg src="/hero.png" />
-      <Scrim />
-      <Inner>
+      <Left>
         <Content>
           <Headline>{copy.heroHeading}</Headline>
           <Body>{copy.aboutBody}</Body>
           <Actions>
             <Button href="/produk">{copy.seeAllProducts}</Button>
+            <GhostButton href="/kontak">{copy.contactUs}</GhostButton>
           </Actions>
         </Content>
-      </Inner>
-      <ScrollCue href="#mengapa-kami" onClick={handleScroll} aria-label={copy.scrollCue}>
-        {copy.scrollCue}
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
-      </ScrollCue>
+      </Left>
+
+      <Right>
+        <VideoWrap>
+          <VideoFrame
+            src={src}
+            title="Master Pallet — Company Profile"
+            allow="autoplay; encrypted-media"
+            allowFullScreen
+          />
+          <VideoOverlay aria-hidden="true" />
+        </VideoWrap>
+      </Right>
     </Stage>
   );
 }

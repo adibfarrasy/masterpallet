@@ -1,10 +1,7 @@
-// Content layer — mirrors the DatoCMS fields the live site loads at build time.
-// Editing here is the local equivalent of editing the CMS.
-
 const ASSET = "https://www.datocms-assets.com";
 
-// DatoCMS image helper: CDN does resize + format negotiation (webp/avif).
 export const img = (path, { w, h, fit = "crop" } = {}) => {
+  if (path.startsWith("/")) return path;
   const q = new URLSearchParams({ auto: "format" });
   if (w) q.set("w", w);
   if (h) q.set("h", h);
@@ -15,8 +12,8 @@ export const img = (path, { w, h, fit = "crop" } = {}) => {
 export const company = {
   name: "Master Pallet",
   tagline: "Industrial Packaging Solution",
-  logo: "https://www.masterpallet.id/logo.png", // colored logo (header, light bg)
-  logoMinimal: "https://www.masterpallet.id/logo-minimal.png", // white logo (footer, dark bg)
+  logo: "https://www.masterpallet.id/logo.png",
+  logoMinimal: "https://www.masterpallet.id/logo-minimal.png",
   ogImage: `${ASSET}/40631/1610455860-master-pallet-logo.jpg`,
   email: "sales@masterpallet.net",
   officePhoneDisplay: "021 3970 2456",
@@ -47,61 +44,90 @@ export const nav = [
   { label: "Kontak", href: "/kontak" },
 ];
 
-// Hero slideshow — banner images + 1 product video, hosted on DatoCMS / YouTube.
-// (Welcome/feature composite "1649830676-2.png" promoted to the <Features> section.)
-export const slides = [
-  { type: "video", youtubeId: "5VcE7j7j8Gk", alt: "Profil Master Pallet" },
-  { type: "image", src: "/40631/1650944930-47.png", alt: "Pallet plastik Master Pallet" },
-  { type: "image", src: "/40631/1650944942-48.png", alt: "Pallet kayu ekspor" },
-  { type: "image", src: "/40631/1650944962-49.png", alt: "Pallet plastik baru" },
-  { type: "image", src: "/40631/1650944966-50.png", alt: "Pallet plastik bekas" },
-  { type: "image", src: "/40631/1650944976-51.png", alt: "Spill pallet" },
-  { type: "image", src: "/40631/1650944985-52.png", alt: "Pallet sewa" },
-  { type: "image", src: "/40631/1650945002-53.png", alt: "Keranjang plastik" },
-];
-
-// "Welcome to Master Pallet" feature band (content from the company's own banner)
-export const features = {
-  heading: "Selamat Datang di Master Pallet",
-  subheading: "Solusi Pengemasan Industri Anda",
-  image: "/40631/1649399755-ekspor.jpg",
-  items: [
-    {
-      icon: "globe",
-      title: "Konsistensi",
-      desc: "Berdiri sejak 2011, kami telah berkecimpung di industri pengemasan & manufaktur selama bertahun-tahun.",
-    },
-    {
-      icon: "target",
-      title: "Pelayanan",
-      desc: "Kami terbiasa melayani semua jenis pelanggan, lokal maupun global, besar maupun kecil.",
-    },
-    {
-      icon: "check",
-      title: "Komitmen",
-      desc: "Kami memastikan kebutuhan pelanggan terpenuhi dengan pengiriman produk tepat waktu, berkualitas tinggi, dan harga terjangkau.",
-    },
-    {
-      icon: "box",
-      title: "Produksi",
-      desc: "Kami memiliki lini produksi yang terdiri dari tiga produk utama: pallet kayu (baru), pallet kayu (rekondisi), dan pallet plastik.",
-    },
-    {
-      icon: "award",
-      title: "Pencapaian",
-      desc: "Kami memiliki total 9 workshop yang berlokasi di Jawa Barat dan Jawa Tengah. Kapasitas produksi mencapai 30.000–50.000 pcs pallet per bulan.",
-    },
-  ],
-};
-
 export const productCategories = [
-  { name: "Pallet Kayu", slug: "pallet-kayu-ekspor", img: "/40631/1649399755-ekspor.jpg" },
-  { name: "Pallet Plastik Baru", slug: "pallet-plastik-baru", img: "/40631/1649399689-hal-2.jpg" },
-  { name: "Pallet Plastik Bekas", slug: "pallet-plastik-bekas", img: "/40631/1649399514-new.jpg" },
-  { name: "Spill Pallet", slug: "spill-pallet", img: "/40631/1721879047-landing-page.jpg" },
-  { name: "Pallet Sewa", slug: "pallet-sewa", img: "/40631/1649399420-sewa.jpg" },
-  { name: "Keranjang Plastik", slug: "container-box", img: "/40631/1756884016-screenshot_16.png" },
-  { name: "Tempat Sampah", slug: "tempat-sampah", img: "/40631/1767775311-whatsapp-image-2025-12-09-at-15-14-19-1.jpeg" },
+  {
+    name: "Pallet Kayu",
+    slug: "pallet-kayu-ekspor",
+    img: "/products/kayu.png",
+    desc: "Pallet kayu berkualitas ekspor untuk industri manufaktur dan distribusi nasional.",
+    items: [
+      { name: "Two-Way Entries", slug: "two-way-entries" },
+      { name: "Euro Pallet", slug: "euro-pallet" },
+      { name: "Peti Kayu dan Peti Kemas", slug: "peti-kayu" },
+      { name: "Balok, Papon, Kayu Kaso", slug: "balok-papon-kayu-kaso" },
+    ],
+  },
+  {
+    name: "Pallet Plastik Baru",
+    slug: "pallet-plastik-baru",
+    img: "/products/plastik-baru.png",
+    desc: "Pallet plastik baru dengan daya tahan tinggi dan desain ergonomis untuk operasi logistik.",
+    items: [
+      { name: "Heavy Duty HDPE", slug: "heavy-duty-hdpe" },
+      { name: "Nestable Pallet", slug: "nestable-pallet" },
+      { name: "Export Grade", slug: "export-grade" },
+      { name: "4-Way Entry", slug: "4-way-entry" },
+      { name: "Rackable Pallet", slug: "rackable-pallet" },
+    ],
+  },
+  {
+    name: "Pallet Plastik Bekas",
+    slug: "pallet-plastik-bekas",
+    img: "/products/plastik-bekas.png",
+    desc: "Solusi ekonomis dengan kualitas terjamin untuk kebutuhan warehouse dan distribusi.",
+    items: [
+      { name: "Grade A", slug: "grade-a" },
+      { name: "Grade B", slug: "grade-b" },
+      { name: "Grade C", slug: "grade-c" },
+    ],
+  },
+  {
+    name: "Spill Pallet",
+    slug: "spill-pallet",
+    img: "/products/spill.png",
+    desc: "Spill pallet berkualitas tinggi untuk penanganan bahan kimia dan cairan industri.",
+    items: [
+      { name: "Spill Pallet 1 Drum", slug: "spill-1-drum" },
+      { name: "Spill Pallet 2 Drum", slug: "spill-2-drum" },
+      { name: "Spill Pallet 4 Drum", slug: "spill-4-drum" },
+      { name: "IBC Spill Containment", slug: "ibc-spill" },
+    ],
+  },
+  {
+    name: "Sewa Pallet",
+    slug: "pallet-sewa",
+    img: "/products/sewa.png",
+    desc: "Solusi sewa pallet fleksibel untuk kebutuhan jangka pendek maupun panjang.",
+    items: [
+      { name: "Sewa Harian", slug: "sewa-harian" },
+      { name: "Sewa Bulanan", slug: "sewa-bulanan" },
+      { name: "Sewa Tahunan", slug: "sewa-tahunan" },
+    ],
+  },
+  {
+    name: "Keranjang Plastik",
+    slug: "container-box",
+    img: "/products/keranjang.png",
+    desc: "Keranjang plastik serbaguna untuk penyimpanan dan distribusi produk industri.",
+    items: [
+      { name: "Container Box", slug: "container-box-polos" },
+      { name: "Keranjang Berlubang", slug: "keranjang-berlubang" },
+      { name: "Collapsible Crate", slug: "collapsible-crate" },
+      { name: "Palet Kandang", slug: "palet-kandang" },
+    ],
+  },
+  {
+    name: "Tempat Sampah",
+    slug: "tempat-sampah",
+    img: "/products/tempat-sampah.png",
+    desc: "Tempat sampah industri berkapasitas besar, kokoh dan tahan lama untuk berbagai kebutuhan.",
+    items: [
+      { name: "120 Liter", slug: "tempat-sampah-120l" },
+      { name: "240 Liter", slug: "tempat-sampah-240l" },
+      { name: "660 Liter", slug: "tempat-sampah-660l" },
+      { name: "1100 Liter", slug: "tempat-sampah-1100l" },
+    ],
+  },
 ];
 
 export const articles = [
@@ -123,21 +149,58 @@ export const articles = [
     date: "2026-05-29",
     img: "/40631/1761531095-1.png",
   },
+  {
+    title: "Perbedaan Pallet Kayu dan Pallet Plastik: Mana yang Lebih Baik?",
+    slug: "perbedaan-pallet-kayu-dan-pallet-plastik",
+    date: "2026-05-20",
+    img: "/40631/1776067032-1649399531-bekas.avif",
+  },
+  {
+    title: "5 Keunggulan Menggunakan Spill Pallet di Industri Kimia.",
+    slug: "keunggulan-spill-pallet-industri-kimia",
+    date: "2026-05-14",
+    img: "/40631/1771562159-screenshot_71.png",
+  },
+  {
+    title: "Tips Merawat Pallet Plastik Agar Lebih Tahan Lama.",
+    slug: "tips-merawat-pallet-plastik",
+    date: "2026-05-07",
+    img: "/40631/1761531095-1.png",
+  },
+  {
+    title: "Solusi Sewa Pallet untuk Kebutuhan Distribusi Musiman.",
+    slug: "solusi-sewa-pallet-distribusi-musiman",
+    date: "2026-04-28",
+    img: "/40631/1776067032-1649399531-bekas.avif",
+  },
+  {
+    title: "Mengenal Standar Euro Pallet dan Penggunaannya di Indonesia.",
+    slug: "standar-euro-pallet-indonesia",
+    date: "2026-04-19",
+    img: "/40631/1761531095-1.png",
+  },
+  {
+    title: "Keranjang Plastik Collapsible: Solusi Hemat Ruang untuk Logistik.",
+    slug: "keranjang-plastik-collapsible-hemat-ruang",
+    date: "2026-04-10",
+    img: "/40631/1771562159-screenshot_71.png",
+  },
 ];
 
-// Section copy (DatoCMS `page` + `layoutTranslation` fields)
 export const copy = {
   heroHeading: "Industrial Packaging Solution",
+  heroTagline: "Solusi Pengemasan Industri Terdepan",
   scrollCue: "Lihat lebih lanjut",
   aboutHeading: "Mengapa Kami",
   aboutBody:
     "Master Pallet menyediakan berbagai pallet plastik dan kayu berkualitas terbaik yang memiliki harga terjangkau untuk membantu meningkatkan efisiensi, keamanan, dan efektivitas kinerja dari kegiatan operasional ekspedisi industri Anda. Karena kepuasan pelanggan adalah prioritas kami.",
   productsHeading: "Produk Kami",
-  productsCaption: "Lihat dan Temukan pallet yang sudah disesuaikan dengan kebutuhan Anda",
+  productsCaption:
+    "Temukan berbagai pallet dan produk pengemasan berkualitas yang dirancang untuk memenuhi setiap kebutuhan industri Anda.",
   seeAllProducts: "Lihat Semua Produk",
   articlesHeading: "Artikel Kami",
   articlesCaption:
     "Dapatkan informasi terupdate seputar dunia logistik dan ekspedisi untuk kemajuan Industri Anda",
   seeAllArticles: "Lihat semua artikel",
-  contactUs: "Hubungi kami",
+  contactUs: "Hubungi Kami",
 };
